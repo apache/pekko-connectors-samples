@@ -29,7 +29,6 @@ import java.net.URI;
 import java.time.Duration;
 import java.util.concurrent.CompletionStage;
 
-
 public class Main {
 
   static final ObjectMapper mapper = new ObjectMapper();
