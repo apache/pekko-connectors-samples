@@ -1,11 +1,11 @@
 organization := "org.apache.pekko"
 name := "pekko-connectors-samples-sqs-java"
 
-ThisBuild / scalaVersion := "2.13.17"
+ThisBuild / scalaVersion := "2.13.18"
 
-val PekkoVersion = "1.2.1"
-val PekkoConnectorsVersion = "1.2.0"
-val jacksonVersion = "2.20.0"
+val PekkoVersion = "2.0.0"
+val PekkoConnectorsVersion = "2.0.0"
+val jacksonVersion = "2.22.3"
 
 libraryDependencies ++= Seq(
   "org.apache.pekko" %% "pekko-slf4j" % PekkoVersion,

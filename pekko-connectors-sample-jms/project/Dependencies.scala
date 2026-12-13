@@ -1,11 +1,11 @@
 import sbt._
 
 object Dependencies {
-  val scalaVer = "2.13.17"
+  val scalaVer = "2.13.18"
   // #deps
-  val PekkoVersion = "1.2.1"
-  val PekkoHttpVersion = "1.2.0"
-  val PekkoConnectorsVersion = "1.2.0"
+  val PekkoVersion = "2.0.0"
+  val PekkoHttpVersion = "2.0.1"
+  val PekkoConnectorsVersion = "2.0.0"
 
   // #deps
 

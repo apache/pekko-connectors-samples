@@ -15,7 +15,7 @@ import org.apache.pekko.actor.typed.scaladsl.adapter._
 import org.apache.pekko.event.{ Logging, LoggingAdapter }
 import org.apache.pekko.kafka.{ ConsumerSettings, ProducerSettings, Subscriptions }
 import org.apache.pekko.kafka.scaladsl.{ Consumer, Producer }
-import org.apache.pekko.stream.{ KillSwitches, UniqueKillSwitch }
+import org.apache.pekko.stream.{ KillSwitches, RestartSettings, UniqueKillSwitch }
 import org.apache.pekko.stream.connectors.mqtt.{ MqttConnectionSettings, MqttMessage, MqttQoS, MqttSubscriptions }
 import org.apache.pekko.stream.connectors.mqtt.scaladsl.{ MqttSink, MqttSource }
 import org.apache.pekko.stream.scaladsl.{ Keep, RestartSource, Sink, Source }
@@ -80,7 +80,7 @@ class Main {
    */
   private def wrapWithAsRestartSource[M](source: => Source[M, Future[Done]]): Source[M, Future[Done]] = {
     val fut = Promise[Done]
-    RestartSource.withBackoff(100.millis, 3.seconds, randomFactor = 0.2d, maxRestarts = 5) {
+    RestartSource.withBackoff(RestartSettings(100.millis, 3.seconds, randomFactor = 0.2d).withMaxRestarts(5, 100.millis)) {
       () => source.mapMaterializedValue(mat => fut.completeWith(mat))
     }.mapMaterializedValue(_ => fut.future)
   }

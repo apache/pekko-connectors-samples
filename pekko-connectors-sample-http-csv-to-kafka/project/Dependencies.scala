@@ -1,13 +1,13 @@
 import sbt._
 
 object Dependencies {
-  val scalaVer = "2.13.17"
+  val scalaVer = "2.13.18"
   // #dependencies
   val ScalaTestVersion = "3.2.19"
-  val PekkoVersion = "1.2.1"
-  val PekkoHttpVersion = "1.2.0"
-  val PekkoConnectorsVersion = "1.2.0"
-  val PekkoConnectorsKafkaVersion = "1.1.0"
+  val PekkoVersion = "2.0.0"
+  val PekkoHttpVersion = "2.0.1"
+  val PekkoConnectorsVersion = "2.0.0"
+  val PekkoConnectorsKafkaVersion = "2.0.0"
 
   val dependencies = List(
     "org.apache.pekko" %% "pekko-connectors-csv" % PekkoConnectorsVersion,
@@ -18,8 +18,8 @@ object Dependencies {
     // Used from Scala
     "org.apache.pekko" %% "pekko-http-spray-json" % PekkoHttpVersion,
     // Used from Java
-    "com.fasterxml.jackson.datatype" % "jackson-datatype-jdk8" % "2.20.0",
-    "com.fasterxml.jackson.datatype" % "jackson-datatype-jsr310" % "2.20.0",
+    "com.fasterxml.jackson.datatype" % "jackson-datatype-jdk8" % "2.22.3",
+    "com.fasterxml.jackson.datatype" % "jackson-datatype-jsr310" % "2.22.3",
 
     "org.testcontainers" % "kafka" % "1.17.3",
     

@@ -23,7 +23,7 @@ import org.apache.pekko.actor.typed.ActorSystem;
 import org.apache.pekko.actor.typed.javadsl.Behaviors;
 import org.apache.pekko.event.Logging;
 import org.apache.pekko.event.LoggingAdapter;
-import org.apache.pekko.japi.Creator;
+import org.apache.pekko.japi.function.Creator;
 import org.apache.pekko.japi.Pair;
 import org.apache.pekko.kafka.ConsumerSettings;
 import org.apache.pekko.kafka.ProducerSettings;
@@ -32,6 +32,7 @@ import org.apache.pekko.kafka.javadsl.Consumer;
 import org.apache.pekko.kafka.javadsl.Producer;
 import org.apache.pekko.stream.KillSwitch;
 import org.apache.pekko.stream.KillSwitches;
+import org.apache.pekko.stream.RestartSettings;
 import org.apache.pekko.stream.UniqueKillSwitch;
 import org.apache.pekko.stream.connectors.mqtt.MqttConnectionSettings;
 import org.apache.pekko.stream.connectors.mqtt.MqttMessage;
@@ -120,10 +121,11 @@ public class Main {
     // makes use of the fact that these sources materialize a CompletionStage<Done>
     CompletableFuture<Done> fut = new CompletableFuture<>();
     return RestartSource.withBackoff(
-            Duration.ofMillis(100),
-            Duration.ofSeconds(3),
-            0.2d, // randomFactor
-            5, // maxRestarts,
+            RestartSettings.create(
+                    Duration.ofMillis(100),
+                    Duration.ofSeconds(3),
+                    0.2d) // randomFactor
+                .withMaxRestarts(5, Duration.ofMillis(100)),
             () ->
                 source
                     .create()
