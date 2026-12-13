@@ -32,16 +32,19 @@ public class Helper {
   private KafkaContainer kafka;
   public String kafkaBootstrapServers;
 
-  public Helper() {
-  }
+  public Helper() {}
 
   public void startContainers() {
     elasticsearchContainer =
         new ElasticsearchContainer("docker.elastic.co/elasticsearch/elasticsearch-oss:7.10.2");
     elasticsearchContainer.start();
-    connectionSettings = ElasticsearchConnectionSettings.create("http://" + elasticsearchContainer.getHttpHostAddress());
+    connectionSettings =
+        ElasticsearchConnectionSettings.create(
+            "http://" + elasticsearchContainer.getHttpHostAddress());
 
-    kafka = new KafkaContainer(DockerImageName.parse("confluentinc/cp-kafka:5.4.1")); // contains Kafka 2.4.x
+    kafka =
+        new KafkaContainer(
+            DockerImageName.parse("confluentinc/cp-kafka:5.4.1")); // contains Kafka 2.4.x
     kafka.start();
     kafkaBootstrapServers = kafka.getBootstrapServers();
   }
@@ -53,7 +56,8 @@ public class Helper {
 
   CompletionStage<Done> writeToKafka(String topic, List<Movie> movies, ActorSystem<?> actorSystem) {
     ProducerSettings<Integer, String> kafkaProducerSettings =
-        ProducerSettings.create(toClassic(actorSystem), new IntegerSerializer(), new StringSerializer())
+        ProducerSettings.create(
+                toClassic(actorSystem), new IntegerSerializer(), new StringSerializer())
             .withBootstrapServers(kafkaBootstrapServers);
 
     CompletionStage<Done> producing =
@@ -79,11 +83,9 @@ public class Helper {
             .map(readResult -> readResult.source())
             .runWith(Sink.seq(), actorSystem);
     reading.thenAccept(
-        non -> {
+        ignored -> {
           log.info("Reading finished");
         });
     return reading;
   }
-
-
 }
